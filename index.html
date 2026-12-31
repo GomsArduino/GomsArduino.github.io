@@ -208,6 +208,51 @@
       font-size: 12px;
       word-break: break-word;
     }
+
+    /* Tab Switcher Bahasa (ID | EN) */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--onyx);
+      border: 1px solid var(--jet);
+      border-radius: 10px;
+      padding: 4px;
+      margin-left: 8px;
+    }
+
+    .lang-btn {
+      color: var(--light-gray-70);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .lang-btn:hover {
+      color: var(--white-2);
+    }
+
+    .lang-btn.active {
+      background: var(--orange-yellow-crayola);
+      color: var(--smoky-black);
+    }
+
+    @media (max-width: 580px) {
+      .lang-switcher {
+        margin-left: 4px;
+        padding: 3px;
+      }
+
+      .lang-btn {
+        font-size: 10px;
+        padding: 4px 7px;
+      }
+    }
   </style>
 </head>
 
@@ -238,7 +283,7 @@
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
+          <span data-i18n="btn_show_contacts">Show Contacts</span>
 
           <ion-icon name="chevron-down"></ion-icon>
         </button>
@@ -258,7 +303,7 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Email</p>
+              <p class="contact-title" data-i18n="lbl_email">Email</p>
 
               <a href="mailto:rezaarista777@gmail.com" class="contact-link">rezaarista777@gmail.com</a>
             </div>
@@ -272,7 +317,7 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">WhatsApp / Telp</p>
+              <p class="contact-title" data-i18n="lbl_phone">WhatsApp / Telp</p>
 
               <a href="https://wa.me/6285179967500" target="_blank" class="contact-link">+62 851 7996 7500</a>
             </div>
@@ -286,9 +331,9 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Tanggal Lahir</p>
+              <p class="contact-title" data-i18n="lbl_birthday">Tanggal Lahir</p>
 
-              <time datetime="2000-03-10">10 Maret 2000</time>
+              <time datetime="2000-03-10" data-i18n="val_birthday">10 Maret 2000</time>
             </div>
 
           </li>
@@ -300,9 +345,9 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Domisili</p>
+              <p class="contact-title" data-i18n="lbl_location">Domisili</p>
 
-              <address>Kota Blora, Jawa Tengah, Indonesia</address>
+              <address data-i18n="val_location">Kota Blora, Jawa Tengah, Indonesia</address>
             </div>
 
           </li>
@@ -365,15 +410,15 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>Tentang</button>
+            <button class="navbar-link active" data-nav-link data-i18n="nav_about">Tentang</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Riwayat</button>
+            <button class="navbar-link" data-nav-link data-i18n="nav_resume">Riwayat</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portofolio</button>
+            <button class="navbar-link" data-nav-link data-i18n="nav_portfolio">Portofolio</button>
           </li>
 
           <!-- Menu Blog Dinonaktifkan Sementara
@@ -383,7 +428,15 @@
           -->
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Kontak</button>
+            <button class="navbar-link" data-nav-link data-i18n="nav_contact">Kontak</button>
+          </li>
+
+          <!-- Tab Switcher Bahasa (ID | EN) -->
+          <li class="navbar-item">
+            <div class="lang-switcher" aria-label="Pilih Bahasa">
+              <button type="button" class="lang-btn active" data-lang="id">ID</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
           </li>
 
         </ul>
@@ -398,17 +451,17 @@
       <article class="about active" data-page="tentang">
 
         <header>
-          <h2 class="h2 article-title">Tentang</h2>
+          <h2 class="h2 article-title" data-i18n="about_title">Tentang</h2>
         </header>
 
         <section class="about-text">
-          <p>
+          <p data-i18n="about_p1">
             Saya adalah seorang <strong>IoT Engineer & Developer</strong> berpengalaman 3 tahun dalam pengembangan 
             <em>embedded programming</em> (C++, ESP32, Arduino, Raspberry Pi) serta pengembangan backend dan dashboard 
             monitoring (Python, JavaScript, PHP, Java) untuk pengumpulan data sensor dan kontrol aktuator secara <em>real-time</em>.
           </p>
 
-          <p>
+          <p data-i18n="about_p2">
             Saat ini aktif merancang dan memelihara solusi Industrial IoT di lingkungan manufaktur—mulai dari akuisisi data 
             sensor warehouse & mesin produksi, integrasi barcode scanner & timbangan digital, komunikasi protokol MQTT & REST API, 
             hingga integrasi PLC/HMI/SCADA berbasis Linux (Debian).
@@ -418,16 +471,16 @@
         <!-- Ringkasan Statistik Singkat -->
         <section class="stats-grid">
           <div class="stat-card">
-            <div class="stat-number">3+ Tahun</div>
-            <div class="stat-label">Pengalaman Industrial IoT & Software</div>
+            <div class="stat-number" data-i18n="stat_1_num">3+ Tahun</div>
+            <div class="stat-label" data-i18n="stat_1_lbl">Pengalaman Industrial IoT & Software</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number">6+ Sistem</div>
-            <div class="stat-label">Proyek IoT, Otomasi & Dashboard Aktif</div>
+            <div class="stat-number" data-i18n="stat_2_num">6+ Sistem</div>
+            <div class="stat-label" data-i18n="stat_2_lbl">Proyek IoT, Otomasi & Dashboard Aktif</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number">IPK 3.81</div>
-            <div class="stat-label">Cumlaude S1 Teknik Informatika (3.5 Th)</div>
+            <div class="stat-number" data-i18n="stat_3_num">IPK 3.81</div>
+            <div class="stat-label" data-i18n="stat_3_lbl">Cumlaude S1 Teknik Informatika (3.5 Th)</div>
           </div>
         </section>
 
@@ -438,7 +491,7 @@
 
         <section class="service">
 
-          <h3 class="h3 service-title">Fokus & Layanan Teknis</h3>
+          <h3 class="h3 service-title" data-i18n="service_title">Fokus & Layanan Teknis</h3>
 
           <ul class="service-list">
 
@@ -449,9 +502,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Embedded & IoT Firmware</h4>
+                <h4 class="h4 service-item-title" data-i18n="srv_1_t">Embedded & IoT Firmware</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="srv_1_d">
                   Perancangan firmware C++ dan Python pada ESP32, Arduino, serta Raspberry Pi untuk akuisisi multi-sensor & kontrol aktuator presisi.
                 </p>
               </div>
@@ -465,9 +518,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Real-Time Web Dashboard</h4>
+                <h4 class="h4 service-item-title" data-i18n="srv_2_t">Real-Time Web Dashboard</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="srv_2_d">
                   Pembuatan dashboard pemantauan jarak jauh berbasis Web, Python, JavaScript, dan PHP yang terhubung via MQTT maupun REST API.
                 </p>
               </div>
@@ -481,9 +534,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Industrial Automation</h4>
+                <h4 class="h4 service-item-title" data-i18n="srv_3_t">Industrial Automation</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="srv_3_d">
                   Integrasi PLC, SCADA, HMI, dan perangkat lapangan untuk pencatatan data produksi, efisiensi mesin, serta validasi sistem ERP/WMS.
                 </p>
               </div>
@@ -497,9 +550,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Edge Server & Maintenance</h4>
+                <h4 class="h4 service-item-title" data-i18n="srv_4_t">Edge Server & Maintenance</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="srv_4_d">
                   Pengelolaan server lokal berbasis Linux (Debian), Node-RED, broker MQTT, serta pemeliharaan berkala perangkat IoT di lapangan.
                 </p>
               </div>
@@ -517,7 +570,7 @@
 
         <section class="testimonials">
 
-          <h3 class="h3 testimonials-title">Sorotan Kompetensi</h3>
+          <h3 class="h3 testimonials-title" data-i18n="comp_title">Sorotan Kompetensi</h3>
 
           <ul class="testimonials-list has-scrollbar">
 
@@ -528,10 +581,10 @@
                   <img src="./assets/images/icon-dev.svg" alt="Embedded & Hardware IoT" data-testimonials-avatar>
                 </figure>
 
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Embedded & Hardware IoT</h4>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title data-i18n="comp_1_t">Embedded & Hardware IoT</h4>
 
                 <div class="testimonials-text" data-testimonials-text>
-                  <p>
+                  <p data-i18n="comp_1_d">
                     Berpengalaman merancang dan memprogram perangkat endpoint berbasis Espressif (ESP32), Arduino, dan 
                     Raspberry Pi untuk pembacaan sensor suhu, kelembaban, infrared, ultrasonik, load cell, serta kontrol relay, motor DC, servo, dan LED.
                   </p>
@@ -547,10 +600,10 @@
                   <img src="./assets/images/icon-app.svg" alt="MQTT & REST API Pipeline" data-testimonials-avatar>
                 </figure>
 
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>MQTT & REST API Pipeline</h4>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title data-i18n="comp_2_t">MQTT & REST API Pipeline</h4>
 
                 <div class="testimonials-text" data-testimonials-text>
-                  <p>
+                  <p data-i18n="comp_2_d">
                     Membangun jalur pengiriman data (data forwarding) dari perangkat lapangan ke server maupun database 
                     secara stabil menggunakan protokol MQTT dan REST API untuk pemantauan jarak jauh maupun lokal.
                   </p>
@@ -566,10 +619,10 @@
                   <img src="./assets/images/icon-design.svg" alt="PLC, SCADA & HMI" data-testimonials-avatar>
                 </figure>
 
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>PLC, SCADA & HMI</h4>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title data-i18n="comp_3_t">PLC, SCADA & HMI</h4>
 
                 <div class="testimonials-text" data-testimonials-text>
-                  <p>
+                  <p data-i18n="comp_3_d">
                     Tersertifikasi dan terlatih dalam penerapan mikrokontroler, PLC, SCADA, dan HMI untuk mendukung 
                     sistem otomasi industri serta pengambilan data mesin di lingkungan manufaktur.
                   </p>
@@ -607,12 +660,12 @@
 
             <div class="modal-content">
 
-              <h4 class="h3 modal-title" data-modal-title>Embedded & Hardware IoT</h4>
+              <h4 class="h3 modal-title" data-modal-title data-i18n="comp_1_t">Embedded & Hardware IoT</h4>
 
-              <time datetime="2026-01-01">2023 — Sekarang</time>
+              <time datetime="2026-01-01" data-i18n="modal_date">2023 — Sekarang</time>
 
               <div data-modal-text>
-                <p>
+                <p data-i18n="modal_default_text">
                   Berpengalaman merancang dan memprogram perangkat endpoint berbasis Espressif (ESP32), Arduino, dan 
                   Raspberry Pi untuk pembacaan berbagai sensor serta kontrol aktuator di lingkungan industri.
                 </p>
@@ -634,7 +687,7 @@
       <article class="resume" data-page="riwayat">
 
         <header>
-          <h2 class="h2 article-title">Riwayat</h2>
+          <h2 class="h2 article-title" data-i18n="resume_title">Riwayat</h2>
         </header>
 
         <section class="timeline">
@@ -644,7 +697,7 @@
               <ion-icon name="briefcase-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Pengalaman Pekerjaan</h3>
+            <h3 class="h3" data-i18n="exp_title">Pengalaman Pekerjaan</h3>
           </div>
 
           <ol class="timeline-list">
@@ -653,38 +706,38 @@
 
               <h4 class="h4 timeline-item-title">ERP - IoT Engineer | PT. Pungkook Indonesia One Grobogan</h4>
 
-              <span>20 Maret 2023 — Sekarang • Grobogan, Jawa Tengah</span>
+              <span data-i18n="exp_1_date">20 Maret 2023 — Sekarang • Grobogan, Jawa Tengah</span>
 
-              <p class="timeline-text">
-                • Mengembangkan firmware C++ serta Python untuk Espressif Series (ESP32), Arduino, dan Raspberry Pi dengan pembacaan berbagai sensor (suhu, kelembaban, infrared, ultrasonik, dll.) dan aktuator (relay, motor DC, servo, LED) sebagai perangkat endpoint.<br>
-                • Melakukan forwarding data ke server melalui protokol MQTT dan REST API.<br>
-                • Melakukan pemeliharaan rutin terhadap seluruh perangkat IoT (ESP, Arduino, Raspberry Pi).
+              <p class="timeline-text" data-i18n="exp_1_desc">
+- Mengembangkan firmware C++ serta Python untuk Espressif Series (ESP32), Arduino, dan Raspberry Pi dengan pembacaan berbagai sensor (suhu, kelembaban, infrared, ultrasonik, dll.) dan aktuator (relay, motor DC, servo, LED) sebagai perangkat endpoint.<br>
+- Melakukan forwarding data ke server melalui protokol MQTT dan REST API.<br>
+- Melakukan pemeliharaan rutin terhadap seluruh perangkat IoT (ESP, Arduino, Raspberry Pi).
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Admin Web | Dinas Kepemudaan Olahraga dan Pariwisata Prov. Jateng</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="exp_2_title">Admin Web | Dinas Kepemudaan Olahraga dan Pariwisata Prov. Jateng</h4>
 
-              <span>7 Februari 2022 — 11 Maret 2022 • Semarang, Jawa Tengah</span>
+              <span data-i18n="exp_2_date">7 Februari 2022 — 11 Maret 2022 • Semarang, Jawa Tengah</span>
 
-              <p class="timeline-text">
-                • Absensi Peserta: Merancang dan mengoperasikan form absensi digital di web pkkpjateng.com untuk mendata kehadiran peserta pelatihan setiap harinya.<br>
-                • Admin Web: Memperbarui konten web (jadwal, pengumuman, materi) serta melakukan pemeliharaan rutin website.
+              <p class="timeline-text" data-i18n="exp_2_desc">
+- Absensi Peserta: Merancang dan mengoperasikan form absensi digital di web pkkpjateng.com untuk mendata kehadiran peserta pelatihan setiap harinya.<br>
+- Admin Web: Memperbarui konten web (jadwal, pengumuman, materi) serta melakukan pemeliharaan rutin website.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Admin Lapangan | PT. Bima Global Security</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="exp_3_title">Admin Lapangan | PT. Bima Global Security</h4>
 
-              <span>Februari 2021 — Desember 2022 • Kota Blora, Jawa Tengah</span>
+              <span data-i18n="exp_3_date">Februari 2021 — Desember 2022 • Kota Blora, Jawa Tengah</span>
 
-              <p class="timeline-text">
-                • Melakukan pendataan siswa pelatihan (registrasi, absensi, pembayaran, dan sertifikat).<br>
-                • Mengelola dokumen kegiatan agar tersedia tepat waktu selama pelatihan berlangsung.
+              <p class="timeline-text" data-i18n="exp_3_desc">
+- Melakukan pendataan siswa pelatihan (registrasi, absensi, pembayaran, dan sertifikat).<br>
+- Mengelola dokumen kegiatan agar tersedia tepat waktu selama pelatihan berlangsung.
               </p>
 
             </li>
@@ -700,18 +753,18 @@
               <ion-icon name="school-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Pendidikan</h3>
+            <h3 class="h3" data-i18n="edu_title">Pendidikan</h3>
           </div>
 
           <ol class="timeline-list">
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Universitas Dian Nuswantoro — S1 Teknik Informatika</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="edu_1_title">Universitas Dian Nuswantoro — S1 Teknik Informatika</h4>
 
               <span>2019 — 2023</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="edu_1_desc">
                 Lulus dengan IPK 3.81 (Predikat Cumlaude) dalam masa studi 3.5 tahun. Aktif sebagai pengurus Udinus Silat Club periode 2021–2022 dan 2022–2023 di divisi Humas.
               </p>
 
@@ -723,7 +776,7 @@
 
               <span>2015 — 2018</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="edu_2_desc">
                 Lulus sebagai peringkat paralel 3.
               </p>
 
@@ -735,7 +788,7 @@
 
               <span>2012 — 2015</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="edu_3_desc">
                 Pendidikan Menengah Pertama.
               </p>
 
@@ -752,7 +805,7 @@
               <ion-icon name="ribbon-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Riwayat Pelatihan & Sertifikasi</h3>
+            <h3 class="h3" data-i18n="cert_title">Riwayat Pelatihan & Sertifikasi</h3>
           </div>
 
           <ol class="timeline-list">
@@ -763,7 +816,7 @@
 
               <span>2026 • Diorama Training Department Engineering Specialist — Malioboro, Yogyakarta</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="cert_1_desc">
                 Pelatihan penerapan mikrokontroler dalam sistem otomasi di lingkungan Industrial.
               </p>
 
@@ -775,7 +828,7 @@
 
               <span>2025 • IDN NETWORKERS — Palmerah, Jakarta Barat</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="cert_2_desc">
                 Mengaplikasikan PLC, SCADA, HMI, dan sensor untuk sistem Automation berbasis Industrial.
               </p>
 
@@ -787,7 +840,7 @@
 
               <span>2022 • LSP Universitas Dian Nuswantoro — Semarang, Jawa Tengah</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="cert_3_desc">
                 Analisis tipe dan relasi data serta penyusunan kesimpulan berbasis data.
               </p>
 
@@ -799,7 +852,7 @@
 
         <section class="skill">
 
-          <h3 class="h3 skills-title">Keahlian Teknis</h3>
+          <h3 class="h3 skills-title" data-i18n="skills_title">Keahlian Teknis</h3>
 
           <ul class="skills-list content-card">
 
@@ -869,7 +922,7 @@
       <article class="portfolio" data-page="portofolio">
 
         <header>
-          <h2 class="h2 article-title">Portofolio</h2>
+          <h2 class="h2 article-title" data-i18n="portfolio_title">Portofolio</h2>
         </header>
 
         <section class="projects">
@@ -898,7 +951,7 @@
 
             <button class="filter-select" data-select>
 
-              <div class="select-value" data-selecct-value>Pilih kategori</div>
+              <div class="select-value" data-selecct-value data-i18n="filter_select">Pilih kategori</div>
 
               <div class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
@@ -942,9 +995,9 @@
                   <img src="./assets/images/DHT.jpeg" alt="DHT IoT Warehouse Material dan Factory" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">DHT IoT untuk Warehouse Material & Factory</h3>
+                <h3 class="project-title" data-i18n="proj_1_t">DHT IoT untuk Warehouse Material & Factory</h3>
                 <p class="project-category">Industrial Automation</p>
-                <p class="project-desc">Pemantauan suhu dan kelembaban area gudang material serta lini produksi secara terpusat.</p>
+                <p class="project-desc" data-i18n="proj_1_d">Pemantauan suhu dan kelembaban area gudang material serta lini produksi secara terpusat.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">ESP32</span>
                   <span class="tech-tag">Sensor DHT</span>
@@ -966,9 +1019,9 @@
                   <img src="./assets/images/dht_rumah.png" alt="DHT IoT dan Website Monitoring Rumah" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">DHT IoT & Website Monitoring Pribadi (Rumah)</h3>
+                <h3 class="project-title" data-i18n="proj_2_t">DHT IoT & Website Monitoring Pribadi (Rumah)</h3>
                 <p class="project-category">IoT Monitoring</p>
-                <p class="project-desc">Dashboard web real-time untuk mencatat grafik suhu, kelembaban ruangan, dan status perangkat di rumah.</p>
+                <p class="project-desc" data-i18n="proj_2_d">Dashboard web real-time untuk mencatat grafik suhu, kelembaban ruangan, dan status perangkat di rumah.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">ESP32</span>
                   <span class="tech-tag">Web Dashboard</span>
@@ -990,9 +1043,9 @@
                   <img src="./assets/images/Kopeng.PNG" alt="DHT IoT dan Website Monitoring Kebun Strawberry" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">DHT IoT & Website Monitoring Kebun Strawberry (Kopeng)</h3>
+                <h3 class="project-title" data-i18n="proj_3a_t">DHT IoT & Website Monitoring Kebun Strawberry (Kopeng)</h3>
                 <p class="project-category">Smart Agriculture</p>
-                <p class="project-desc">Antarmuka pemantauan iklim mikro greenhouse kebun stroberi berbasis cloud.</p>
+                <p class="project-desc" data-i18n="proj_3a_d">Antarmuka pemantauan iklim mikro greenhouse kebun stroberi berbasis cloud.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">Smart Farming</span>
                   <span class="tech-tag">Cloud Telemetry</span>
@@ -1014,9 +1067,9 @@
                   <img src="./assets/images/kopen2.jpeg" alt="Implementasi Perangkat IoT Kebun Strawberry Kopeng" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Implementasi Perangkat IoT Kebun Strawberry (Kopeng)</h3>
+                <h3 class="project-title" data-i18n="proj_3b_t">Implementasi Perangkat IoT Kebun Strawberry (Kopeng)</h3>
                 <p class="project-category">Smart Agriculture</p>
-                <p class="project-desc">Instalasi node mikrokontroler tahan cuaca untuk pengiriman data suhu & kelembaban lahan.</p>
+                <p class="project-desc" data-i18n="proj_3b_d">Instalasi node mikrokontroler tahan cuaca untuk pengiriman data suhu & kelembaban lahan.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">Field Deployment</span>
                   <span class="tech-tag">ESP32</span>
@@ -1038,9 +1091,9 @@
                   <img src="./assets/images/Timbangan.jpeg" alt="Project Timbangan dengan Sistem Scanning" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Sistem Timbangan Cerdas dengan Barcode Scanning</h3>
+                <h3 class="project-title" data-i18n="proj_4_t">Sistem Timbangan Cerdas dengan Barcode Scanning</h3>
                 <p class="project-category">Industrial Automation</p>
-                <p class="project-desc">Integrasi sensor load cell, barcode scanner, dan validasi database otomatis untuk proses penimbangan.</p>
+                <p class="project-desc" data-i18n="proj_4_d">Integrasi sensor load cell, barcode scanner, dan validasi database otomatis untuk proses penimbangan.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">Raspberry Pi</span>
                   <span class="tech-tag">ESP32</span>
@@ -1062,9 +1115,9 @@
                   <img src="./assets/images/Penyiraman_Otomatis.jpeg" alt="Mini Project Penyiraman Otomatis" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Mini Project Penyiraman Otomatis</h3>
+                <h3 class="project-title" data-i18n="proj_5_t">Mini Project Penyiraman Otomatis</h3>
                 <p class="project-category">Smart Agriculture</p>
-                <p class="project-desc">Sistem irigasi otomatis berbasis sensor kelembaban tanah dan kontrol aktuator pompa/relay.</p>
+                <p class="project-desc" data-i18n="proj_5_d">Sistem irigasi otomatis berbasis sensor kelembaban tanah dan kontrol aktuator pompa/relay.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">Arduino / ESP</span>
                   <span class="tech-tag">Soil Sensor</span>
@@ -1086,9 +1139,9 @@
                   <img src="./assets/images/Dry_Conveyor.jpeg" alt="Monitoring Perhitungan Data dan Efisiensi Mesin Dry Conveyor" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Monitoring Data & Efisiensi Mesin Dry Conveyor</h3>
+                <h3 class="project-title" data-i18n="proj_6_t">Monitoring Data & Efisiensi Mesin Dry Conveyor</h3>
                 <p class="project-category">Industrial Automation</p>
-                <p class="project-desc">Akuisisi data operasional mesin conveyor untuk perhitungan output produksi dan analisis efisiensi.</p>
+                <p class="project-desc" data-i18n="proj_6_d">Akuisisi data operasional mesin conveyor untuk perhitungan output produksi dan analisis efisiensi.</p>
                 <div class="tech-tags">
                   <span class="tech-tag">PLC / HMI</span>
                   <span class="tech-tag">Sensor Industri</span>
@@ -1130,7 +1183,7 @@
       <article class="contact" data-page="kontak">
 
         <header>
-          <h2 class="h2 article-title">Kontak</h2>
+          <h2 class="h2 article-title" data-i18n="contact_title">Kontak</h2>
         </header>
 
         <section class="mapbox" data-mapbox>
@@ -1143,11 +1196,11 @@
 
         <section class="contact-form">
 
-          <h3 class="h3 form-title">Hubungi Saya Langsung</h3>
+          <h3 class="h3 form-title" data-i18n="contact_form_title">Hubungi Saya Langsung</h3>
 
           <div class="availability-banner">
             <span class="status-dot"></span>
-            <span>Terbuka untuk diskusi proyek <strong>Industrial IoT, Sistem Monitoring Web, & Otomasi</strong>. Pilih kanal di bawah untuk terhubung langsung:</span>
+            <span data-i18n="avail_banner">Terbuka untuk diskusi proyek <strong>Industrial IoT, Sistem Monitoring Web, & Otomasi</strong>. Pilih kanal di bawah untuk terhubung langsung:</span>
           </div>
 
           <div class="quick-contact-grid">
@@ -1157,7 +1210,7 @@
                 <ion-icon name="logo-whatsapp"></ion-icon>
               </div>
               <div class="quick-contact-info">
-                <h4>WhatsApp (Respon Cepat)</h4>
+                <h4 data-i18n="wa_title">WhatsApp (Respon Cepat)</h4>
                 <p>+62 851 7996 7500</p>
               </div>
             </a>
@@ -1167,7 +1220,7 @@
                 <ion-icon name="logo-linkedin"></ion-icon>
               </div>
               <div class="quick-contact-info">
-                <h4>LinkedIn Profesional</h4>
+                <h4 data-i18n="li_title">LinkedIn Profesional</h4>
                 <p>Reza AP</p>
               </div>
             </a>
@@ -1177,7 +1230,7 @@
                 <ion-icon name="globe-outline"></ion-icon>
               </div>
               <div class="quick-contact-info">
-                <h4>Portofolio Visual</h4>
+                <h4 data-i18n="web_title">Portofolio Visual</h4>
                 <p>rezaarista.my.canva.site</p>
               </div>
             </a>
@@ -1216,6 +1269,252 @@
 - custom js link
   -->
   <script src="./assets/js/script.js"></script>
+
+  <!--
+- language switcher script (ID / EN)
+  -->
+  <script>
+    const translations = {
+      id: {
+        // Navbar
+        nav_about: "Tentang",
+        nav_resume: "Riwayat",
+        nav_portfolio: "Portofolio",
+        nav_contact: "Kontak",
+
+        // Sidebar
+        btn_show_contacts: "Show Contacts",
+        lbl_email: "Email",
+        lbl_phone: "WhatsApp / Telp",
+        lbl_birthday: "Tanggal Lahir",
+        val_birthday: "10 Maret 2000",
+        lbl_location: "Domisili",
+        val_location: "Kota Blora, Jawa Tengah, Indonesia",
+
+        // About Section
+        about_title: "Tentang",
+        about_p1: `Saya adalah seorang <strong>IoT Engineer & Developer</strong> berpengalaman 3 tahun dalam pengembangan <em>embedded programming</em> (C++, ESP32, Arduino, Raspberry Pi) serta pengembangan backend dan dashboard monitoring (Python, JavaScript, PHP, Java) untuk pengumpulan data sensor dan kontrol aktuator secara <em>real-time</em>.`,
+        about_p2: `Saat ini aktif merancang dan memelihara solusi Industrial IoT di lingkungan manufaktur—mulai dari akuisisi data sensor warehouse & mesin produksi, integrasi barcode scanner & timbangan digital, komunikasi protokol MQTT & REST API, hingga integrasi PLC/HMI/SCADA berbasis Linux (Debian).`,
+        stat_1_num: "3+ Tahun",
+        stat_1_lbl: "Pengalaman Industrial IoT & Software",
+        stat_2_num: "6+ Sistem",
+        stat_2_lbl: "Proyek IoT, Otomasi & Dashboard Aktif",
+        stat_3_num: "IPK 3.81",
+        stat_3_lbl: "Cumlaude S1 Teknik Informatika (3.5 Th)",
+        service_title: "Fokus & Layanan Teknis",
+        srv_1_t: "Embedded & IoT Firmware",
+        srv_1_d: "Perancangan firmware C++ dan Python pada ESP32, Arduino, serta Raspberry Pi untuk akuisisi multi-sensor & kontrol aktuator presisi.",
+        srv_2_t: "Real-Time Web Dashboard",
+        srv_2_d: "Pembuatan dashboard pemantauan jarak jauh berbasis Web, Python, JavaScript, dan PHP yang terhubung via MQTT maupun REST API.",
+        srv_3_t: "Industrial Automation",
+        srv_3_d: "Integrasi PLC, SCADA, HMI, dan perangkat lapangan untuk pencatatan data produksi, efisiensi mesin, serta validasi sistem ERP/WMS.",
+        srv_4_t: "Edge Server & Maintenance",
+        srv_4_d: "Pengelolaan server lokal berbasis Linux (Debian), Node-RED, broker MQTT, serta pemeliharaan berkala perangkat IoT di lapangan.",
+        comp_title: "Sorotan Kompetensi",
+        comp_1_t: "Embedded & Hardware IoT",
+        comp_1_d: "Berpengalaman merancang dan memprogram perangkat endpoint berbasis Espressif (ESP32), Arduino, dan Raspberry Pi untuk pembacaan sensor suhu, kelembaban, infrared, ultrasonik, load cell, serta kontrol relay, motor DC, servo, dan LED.",
+        comp_2_t: "MQTT & REST API Pipeline",
+        comp_2_d: "Membangun jalur pengiriman data (data forwarding) dari perangkat lapangan ke server maupun database secara stabil menggunakan protokol MQTT dan REST API untuk pemantauan jarak jauh maupun lokal.",
+        comp_3_t: "PLC, SCADA & HMI",
+        comp_3_d: "Tersertifikasi dan terlatih dalam penerapan mikrokontroler, PLC, SCADA, dan HMI untuk mendukung sistem otomasi industri serta pengambilan data mesin di lingkungan manufaktur.",
+        modal_date: "2023 — Sekarang",
+        modal_default_text: "Berpengalaman merancang dan memprogram perangkat endpoint berbasis Espressif (ESP32), Arduino, dan Raspberry Pi untuk pembacaan berbagai sensor serta kontrol aktuator di lingkungan industri.",
+
+        // Resume Section
+        resume_title: "Riwayat",
+        exp_title: "Pengalaman Pekerjaan",
+        exp_1_date: "20 Maret 2023 — Sekarang • Grobogan, Jawa Tengah",
+        exp_1_desc: `- Mengembangkan firmware C++ serta Python untuk Espressif Series (ESP32), Arduino, dan Raspberry Pi dengan pembacaan berbagai sensor (suhu, kelembaban, infrared, ultrasonik, dll.) dan aktuator (relay, motor DC, servo, LED) sebagai perangkat endpoint.<br>- Melakukan forwarding data ke server melalui protokol MQTT dan REST API.<br>- Melakukan pemeliharaan rutin terhadap seluruh perangkat IoT (ESP, Arduino, Raspberry Pi).`,
+        exp_2_title: "Admin Web | Dinas Kepemudaan Olahraga dan Pariwisata Prov. Jateng",
+        exp_2_date: "7 Februari 2022 — 11 Maret 2022 • Semarang, Jawa Tengah",
+        exp_2_desc: `- Absensi Peserta: Merancang dan mengoperasikan form absensi digital di web pkkpjateng.com untuk mendata kehadiran peserta pelatihan setiap harinya.<br>- Admin Web: Memperbarui konten web (jadwal, pengumuman, materi) serta melakukan pemeliharaan rutin website.`,
+        exp_3_title: "Admin Lapangan | PT. Bima Global Security",
+        exp_3_date: "Februari 2021 — Desember 2022 • Kota Blora, Jawa Tengah",
+        exp_3_desc: `- Melakukan pendataan siswa pelatihan (registrasi, absensi, pembayaran, dan sertifikat).<br>- Mengelola dokumen kegiatan agar tersedia tepat waktu selama pelatihan berlangsung.`,
+        edu_title: "Pendidikan",
+        edu_1_title: "Universitas Dian Nuswantoro — S1 Teknik Informatika",
+        edu_1_desc: "Lulus dengan IPK 3.81 (Predikat Cumlaude) dalam masa studi 3.5 tahun. Aktif sebagai pengurus Udinus Silat Club periode 2021–2022 dan 2022–2023 di divisi Humas.",
+        edu_2_desc: "Lulus sebagai peringkat paralel 3.",
+        edu_3_desc: "Pendidikan Menengah Pertama.",
+        cert_title: "Riwayat Pelatihan & Sertifikasi",
+        cert_1_desc: "Pelatihan penerapan mikrokontroler dalam sistem otomasi di lingkungan Industrial.",
+        cert_2_desc: "Mengaplikasikan PLC, SCADA, HMI, dan sensor untuk sistem Automation berbasis Industrial.",
+        cert_3_desc: "Analisis tipe dan relasi data serta penyusunan kesimpulan berbasis data.",
+        skills_title: "Keahlian Teknis",
+
+        // Portfolio Section
+        portfolio_title: "Portofolio",
+        filter_select: "Pilih kategori",
+        proj_1_t: "DHT IoT untuk Warehouse Material & Factory",
+        proj_1_d: "Pemantauan suhu dan kelembaban area gudang material serta lini produksi secara terpusat.",
+        proj_2_t: "DHT IoT & Website Monitoring Pribadi (Rumah)",
+        proj_2_d: "Dashboard web real-time untuk mencatat grafik suhu, kelembaban ruangan, dan status perangkat di rumah.",
+        proj_3a_t: "DHT IoT & Website Monitoring Kebun Strawberry (Kopeng)",
+        proj_3a_d: "Antarmuka pemantauan iklim mikro greenhouse kebun stroberi berbasis cloud.",
+        proj_3b_t: "Implementasi Perangkat IoT Kebun Strawberry (Kopeng)",
+        proj_3b_d: "Instalasi node mikrokontroler tahan cuaca untuk pengiriman data suhu & kelembaban lahan.",
+        proj_4_t: "Sistem Timbangan Cerdas dengan Barcode Scanning",
+        proj_4_d: "Integrasi sensor load cell, barcode scanner, dan validasi database otomatis untuk proses penimbangan.",
+        proj_5_t: "Mini Project Penyiraman Otomatis",
+        proj_5_d: "Sistem irigasi otomatis berbasis sensor kelembaban tanah dan kontrol aktuator pompa/relay.",
+        proj_6_t: "Monitoring Data & Efisiensi Mesin Dry Conveyor",
+        proj_6_d: "Akuisisi data operasional mesin conveyor untuk perhitungan output produksi dan analisis efisiensi.",
+
+        // Contact Section
+        contact_title: "Kontak",
+        contact_form_title: "Hubungi Saya Langsung",
+        avail_banner: `Terbuka untuk diskusi proyek <strong>Industrial IoT, Sistem Monitoring Web, & Otomasi</strong>. Pilih kanal di bawah untuk terhubung langsung:`,
+        wa_title: "WhatsApp (Respon Cepat)",
+        li_title: "LinkedIn Profesional",
+        web_title: "Portofolio Visual"
+      },
+      en: {
+        // Navbar
+        nav_about: "About",
+        nav_resume: "Resume",
+        nav_portfolio: "Portfolio",
+        nav_contact: "Contact",
+
+        // Sidebar
+        btn_show_contacts: "Show Contacts",
+        lbl_email: "Email",
+        lbl_phone: "WhatsApp / Phone",
+        lbl_birthday: "Date of Birth",
+        val_birthday: "March 10, 2000",
+        lbl_location: "Location",
+        val_location: "Blora City, Central Java, Indonesia",
+
+        // About Section
+        about_title: "About",
+        about_p1: `I am an <strong>IoT Engineer & Developer</strong> with 3 years of experience in <em>embedded programming</em> (C++, ESP32, Arduino, Raspberry Pi) as well as backend and monitoring dashboard development (Python, JavaScript, PHP, Java) for <em>real-time</em> sensor data acquisition and actuator control.`,
+        about_p2: `Currently focused on designing and maintaining Industrial IoT solutions in manufacturing environments—ranging from warehouse & production machine sensor acquisition, barcode scanner & digital scale integration, MQTT & REST API communication, to Linux-based (Debian) PLC/HMI/SCADA integration.`,
+        stat_1_num: "3+ Years",
+        stat_1_lbl: "Industrial IoT & Software Experience",
+        stat_2_num: "6+ Systems",
+        stat_2_lbl: "Active IoT, Automation & Dashboard Projects",
+        stat_3_num: "GPA 3.81",
+        stat_3_lbl: "Cum Laude B.Sc. in Informatics (3.5 Yrs)",
+        service_title: "Technical Focus & Services",
+        srv_1_t: "Embedded & IoT Firmware",
+        srv_1_d: "Developing C++ and Python firmware on ESP32, Arduino, and Raspberry Pi for multi-sensor acquisition & precision actuator control.",
+        srv_2_t: "Real-Time Web Dashboard",
+        srv_2_d: "Building remote monitoring dashboards using Web, Python, JavaScript, and PHP connected via MQTT or REST API.",
+        srv_3_t: "Industrial Automation",
+        srv_3_d: "Integrating PLC, SCADA, HMI, and field devices for production data logging, machine efficiency, and ERP/WMS validation.",
+        srv_4_t: "Edge Server & Maintenance",
+        srv_4_d: "Managing local servers on Linux (Debian), Node-RED, MQTT brokers, and routine maintenance of field IoT devices.",
+        comp_title: "Core Competencies",
+        comp_1_t: "Embedded & Hardware IoT",
+        comp_1_d: "Experienced in designing and programming endpoint devices using Espressif (ESP32), Arduino, and Raspberry Pi for temperature, humidity, infrared, ultrasonic, and load cell sensors, plus relay, DC motor, servo, and LED control.",
+        comp_2_t: "MQTT & REST API Pipeline",
+        comp_2_d: "Building reliable data forwarding pipelines from field devices to servers and databases using MQTT and REST API protocols for both remote and local monitoring.",
+        comp_3_t: "PLC, SCADA & HMI",
+        comp_3_d: "Certified and trained in applying microcontrollers, PLC, SCADA, and HMI to support industrial automation systems and machine data acquisition in manufacturing environments.",
+        modal_date: "2023 — Present",
+        modal_default_text: "Experienced in designing and programming endpoint devices using Espressif (ESP32), Arduino, and Raspberry Pi for multi-sensor acquisition and actuator control in industrial environments.",
+
+        // Resume Section
+        resume_title: "Resume",
+        exp_title: "Work Experience",
+        exp_1_date: "March 20, 2023 — Present • Grobogan, Central Java",
+        exp_1_desc: `- Developing C++ and Python firmware for Espressif Series (ESP32), Arduino, and Raspberry Pi reading various sensors (temperature, humidity, infrared, ultrasonic, etc.) and actuators (relay, DC motor, servo, LED) as endpoint devices.<br>- Forwarding data to servers via MQTT and REST API protocols.<br>- Performing routine maintenance on all IoT devices (ESP, Arduino, Raspberry Pi).`,
+        exp_2_title: "Web Admin | Youth, Sports & Tourism Agency of Central Java",
+        exp_2_date: "February 7, 2022 — March 11, 2022 • Semarang, Central Java",
+        exp_2_desc: `- Participant Attendance: Designed and operated digital attendance forms on pkkpjateng.com to record daily training attendance.<br>- Web Admin: Updated website content (schedules, announcements, materials) and performed routine site maintenance.`,
+        exp_3_title: "Field Admin | PT. Bima Global Security",
+        exp_3_date: "February 2021 — December 2022 • Blora City, Central Java",
+        exp_3_desc: `- Managed training trainee data (registration, attendance, payments, and certificates).<br>- Organized event documentation to ensure timely availability throughout training sessions.`,
+        edu_title: "Education",
+        edu_1_title: "Universitas Dian Nuswantoro — B.Sc. in Informatics Engineering",
+        edu_1_desc: "Graduated with GPA 3.81 (Cum Laude) in 3.5 years. Active member of Udinus Silat Club (2021–2022 and 2022–2023) in the Public Relations division.",
+        edu_2_desc: "Graduated 3rd in parallel class ranking.",
+        edu_3_desc: "Junior High School education.",
+        cert_title: "Training & Certifications",
+        cert_1_desc: "Training on microcontroller applications in industrial automation systems.",
+        cert_2_desc: "Applying PLC, SCADA, HMI, and sensors for industrial-based automation systems.",
+        cert_3_desc: "Data type and relationship analysis as well as data-driven conclusion formulation.",
+        skills_title: "Technical Skills",
+
+        // Portfolio Section
+        portfolio_title: "Portfolio",
+        filter_select: "Select category",
+        proj_1_t: "DHT IoT for Material Warehouse & Factory",
+        proj_1_d: "Centralized temperature and humidity monitoring for material warehouses and production lines.",
+        proj_2_t: "Personal DHT IoT & Home Monitoring Website",
+        proj_2_d: "Real-time web dashboard to log temperature, room humidity graphs, and home device status.",
+        proj_3a_t: "DHT IoT & Strawberry Farm Monitoring Website (Kopeng)",
+        proj_3a_d: "Cloud-based greenhouse microclimate monitoring interface for a strawberry farm.",
+        proj_3b_t: "Strawberry Farm IoT Device Deployment (Kopeng)",
+        proj_3b_d: "Weather-resistant microcontroller node installation for field temperature & humidity telemetry.",
+        proj_4_t: "Smart Weighing System with Barcode Scanning",
+        proj_4_d: "Integration of load cell sensors, barcode scanner, and automated database validation for weighing.",
+        proj_5_t: "Automated Plant Watering Mini Project",
+        proj_5_d: "Automated irrigation system using soil moisture sensors and pump/relay actuator control.",
+        proj_6_t: "Dry Conveyor Data & Efficiency Monitoring",
+        proj_6_d: "Conveyor machine operational data acquisition for production output calculation and efficiency analysis.",
+
+        // Contact Section
+        contact_title: "Contact",
+        contact_form_title: "Contact Me Directly",
+        avail_banner: `Open for discussions on <strong>Industrial IoT, Web Monitoring Systems, & Automation</strong> projects. Choose a channel below to connect directly:`,
+        wa_title: "WhatsApp (Fast Response)",
+        li_title: "Professional LinkedIn",
+        web_title: "Visual Portfolio"
+      }
+    };
+
+    // Mapping tombol navbar ke atribut data-page agar navigasi tetap normal di kedua bahasa
+    const navPageMap = {
+      nav_about: "tentang",
+      nav_resume: "riwayat",
+      nav_portfolio: "portofolio",
+      nav_contact: "kontak"
+    };
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.id;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      localStorage.setItem("portfolio_lang", lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    document.querySelectorAll("[data-nav-link]").forEach((link) => {
+      link.addEventListener("click", function () {
+        const key = this.getAttribute("data-i18n");
+        const targetPage = navPageMap[key];
+        if (!targetPage) return;
+
+        document.querySelectorAll("article[data-page]").forEach((page) => {
+          page.classList.toggle("active", page.getAttribute("data-page") === targetPage);
+        });
+        document.querySelectorAll("[data-nav-link]").forEach((btn) => {
+          btn.classList.toggle("active", btn === this);
+        });
+        window.scrollTo(0, 0);
+      });
+    });
+
+    const savedLang = localStorage.getItem("portfolio_lang") || "id";
+    applyLanguage(savedLang);
+  </script>
 
   <!--
 - ionicon link
