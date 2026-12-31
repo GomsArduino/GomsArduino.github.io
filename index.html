@@ -209,7 +209,7 @@
       word-break: break-word;
     }
 
-    /* Tab Switcher Bahasa (ID | EN) */
+    /* Tab Switcher Bahasa (ID | EN | KR | JP | ZH) */
     .lang-switcher {
       display: inline-flex;
       align-items: center;
@@ -431,11 +431,14 @@
             <button class="navbar-link" data-nav-link data-i18n="nav_contact">Kontak</button>
           </li>
 
-          <!-- Tab Switcher Bahasa (ID | EN) -->
+          <!-- Tab Switcher Bahasa (ID | EN | KR | JP | ZH) -->
           <li class="navbar-item">
             <div class="lang-switcher" aria-label="Pilih Bahasa">
               <button type="button" class="lang-btn active" data-lang="id">ID</button>
               <button type="button" class="lang-btn" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="ko">KR</button>
+              <button type="button" class="lang-btn" data-lang="ja">JP</button>
+              <button type="button" class="lang-btn" data-lang="zh">ZH</button>
             </div>
           </li>
 
@@ -1271,7 +1274,7 @@
   <script src="./assets/js/script.js"></script>
 
   <!--
-- language switcher script (ID / EN)
+- language switcher script (ID / EN / KR / JP / ZH)
   -->
   <script>
     const translations = {
@@ -1368,6 +1371,7 @@
         li_title: "LinkedIn Profesional",
         web_title: "Portofolio Visual"
       },
+
       en: {
         // Navbar
         nav_about: "About",
@@ -1460,10 +1464,292 @@
         wa_title: "WhatsApp (Fast Response)",
         li_title: "Professional LinkedIn",
         web_title: "Visual Portfolio"
+      },
+
+      ko: {
+        // Navbar
+        nav_about: "소개",
+        nav_resume: "이력",
+        nav_portfolio: "포트폴리오",
+        nav_contact: "연락처",
+
+        // Sidebar
+        btn_show_contacts: "연락처 보기",
+        lbl_email: "이메일",
+        lbl_phone: "WhatsApp / 전화",
+        lbl_birthday: "생년월일",
+        val_birthday: "2000년 3월 10일",
+        lbl_location: "거주지",
+        val_location: "인도네시아 중부 자바 블로라",
+
+        // About Section
+        about_title: "소개",
+        about_p1: `저는 <em>임베디드 프로그래밍</em>(C++, ESP32, Arduino, Raspberry Pi)과 <em>실시간</em> 센서 데이터 수집 및 액추에이터 제어를 위한 백엔드/모니터링 대시보드 개발(Python, JavaScript, PHP, Java) 분야에서 3년의 경력을 보유한 <strong>IoT 엔지니어 & 개발자</strong>입니다.`,
+        about_p2: `현재 제조 환경에서 산업용 IoT 솔루션을 설계 및 유지보수하고 있으며, 창고 및 생산 설비 센서 데이터 수집, 바코드 스캐너 및 디지털 저울 연동, MQTT/REST API 통신, Linux(Debian) 기반 PLC/HMI/SCADA 통합을 담당하고 있습니다.`,
+        stat_1_num: "3+ 년",
+        stat_1_lbl: "산업용 IoT 및 소프트웨어 경력",
+        stat_2_num: "6+ 시스템",
+        stat_2_lbl: "운영 중인 IoT·자동화·대시보드 프로젝트",
+        stat_3_num: "평점 3.81",
+        stat_3_lbl: "정보공학 학사 우등 졸업 (3.5년)",
+        service_title: "전문 분야 및 기술 서비스",
+        srv_1_t: "임베디드 & IoT 펌웨어",
+        srv_1_d: "ESP32, Arduino, Raspberry Pi 기반 C++/Python 펌웨어 개발로 다중 센서 수집 및 정밀 액추에이터 제어 구현.",
+        srv_2_t: "실시간 웹 대시보드",
+        srv_2_d: "MQTT 및 REST API로 연동되는 Web, Python, JavaScript, PHP 기반 원격 모니터링 대시보드 구축.",
+        srv_3_t: "산업 자동화",
+        srv_3_d: "생산 데이터 기록, 설비 효율 분석 및 ERP/WMS 검증을 위한 PLC, SCADA, HMI 및 현장 장비 통합.",
+        srv_4_t: "엣지 서버 & 유지보수",
+        srv_4_d: "Linux(Debian), Node-RED, MQTT 브로커 기반 로컬 서버 관리 및 현장 IoT 장비 정기 유지보수.",
+        comp_title: "핵심 역량",
+        comp_1_t: "임베디드 & 하드웨어 IoT",
+        comp_1_d: "ESP32, Arduino, Raspberry Pi 기반 엔드포인트 장치 설계 및 프로그래밍(온습도, 적외선, 초음파, 로드셀 센서 및 릴레이, DC 모터, 서보, LED 제어).",
+        comp_2_t: "MQTT & REST API 파이프라인",
+        comp_2_d: "원격 및 로컬 모니터링을 위해 MQTT와 REST API 프로토콜로 현장 장치에서 서버/데이터베이스로 안정적인 데이터 전송 파이프라인 구축.",
+        comp_3_t: "PLC, SCADA & HMI",
+        comp_3_d: "제조 환경의 산업 자동화 시스템 및 설비 데이터 수집을 지원하는 마이크로컨트롤러, PLC, SCADA, HMI 적용 교육 및 인증 보유.",
+        modal_date: "2023 — 현재",
+        modal_default_text: "산업 환경에서 다양한 센서 측정 및 액추에이터 제어를 위한 ESP32, Arduino, Raspberry Pi 기반 엔드포인트 장치 설계 및 프로그래밍 경험 보유.",
+
+        // Resume Section
+        resume_title: "이력",
+        exp_title: "경력 사항",
+        exp_1_date: "2023년 3월 20일 — 현재 • 중부 자바 그로보간",
+        exp_1_desc: `- ESP32, Arduino, Raspberry Pi용 C++ 및 Python 펌웨어 개발(온도, 습도, 적외선, 초음파 등 센서 측정 및 릴레이, DC 모터, 서보, LED 제어).<br>- MQTT 및 REST API 프로토콜을 통한 서버 데이터 전송(Data Forwarding).<br>- 전체 IoT 장비(ESP, Arduino, Raspberry Pi) 정기 유지보수.`,
+        exp_2_title: "웹 관리자 | 중부 자바 청년·스포츠·관광청",
+        exp_2_date: "2022년 2월 7일 — 2022년 3월 11일 • 중부 자바 스마랑",
+        exp_2_desc: `- 출석 관리: pkkpjateng.com 웹사이트에서 교육생 일일 출석 디지털 폼 설계 및 운영.<br>- 웹 관리: 일정, 공지사항, 자료 등 웹사이트 콘텐츠 업데이트 및 정기 유지보수.`,
+        exp_3_title: "현장 관리자 | PT. Bima Global Security",
+        exp_3_date: "2021년 2월 — 2022년 12월 • 중부 자바 블로라",
+        exp_3_desc: `- 교육생 데이터 관리(등록, 출석, 결제 및 수료증).<br>- 교육 기간 중 필요한 행사 문서 정리 및 적시 제공.`,
+        edu_title: "학력",
+        edu_1_title: "Universitas Dian Nuswantoro — 정보공학 학사",
+        edu_1_desc: "3.5년 만에 평점 3.81(Cum Laude 우등)으로 졸업. 2021–2022 및 2022–2023년 Udinus Silat Club 홍보부 임원 활동.",
+        edu_2_desc: "전체 석차 3위로 졸업.",
+        edu_3_desc: "중학교 과정 졸업.",
+        cert_title: "교육 및 자격증",
+        cert_1_desc: "산업 자동화 시스템에서의 마이크로컨트롤러 응용 교육.",
+        cert_2_desc: "산업 기반 자동화 시스템을 위한 PLC, SCADA, HMI 및 센서 응용.",
+        cert_3_desc: "데이터 유형/관계 분석 및 데이터 기반 결론 도출.",
+        skills_title: "기술 스택",
+
+        // Portfolio Section
+        portfolio_title: "포트폴리오",
+        filter_select: "카테고리 선택",
+        proj_1_t: "자재 창고 및 공장용 DHT IoT 시스템",
+        proj_1_d: "자재 창고 및 생산 라인의 온도와 습도를 중앙에서 통합 모니터링.",
+        proj_2_t: "개인용 DHT IoT 및 가정 모니터링 웹",
+        proj_2_d: "실내 온도, 습도 그래프 및 장치 상태를 실시간 기록하는 웹 대시보드.",
+        proj_3a_t: "딸기 농장 DHT IoT 및 웹 모니터링 (코펭)",
+        proj_3a_d: "클라우드 기반 딸기 농장 온실 미기후 모니터링 인터페이스.",
+        proj_3b_t: "딸기 농장 IoT 장치 현장 구축 (코펭)",
+        proj_3b_d: "농장 온습도 데이터 전송을 위한 방수·내후성 마이크로컨트롤러 노드 설치.",
+        proj_4_t: "바코드 스캔 연동 스마트 계량 시스템",
+        proj_4_d: "계량 공정을 위한 로드셀 센서, 바코드 스캐너 및 자동 DB 검증 통합.",
+        proj_5_t: "자동 관수 미니 프로젝트",
+        proj_5_d: "토양 수분 센서 및 펌프/릴레이 액추에이터 기반 자동 관개 시스템.",
+        proj_6_t: "드라이 컨베이어 데이터 및 효율 모니터링",
+        proj_6_d: "생산량 산출 및 효율 분석을 위한 컨베이어 설비 가동 데이터 수집.",
+
+        // Contact Section
+        contact_title: "연락처",
+        contact_form_title: "직접 문의하기",
+        avail_banner: `<strong>산업용 IoT, 웹 모니터링 시스템, 자동화</strong> 프로젝트 논의를 언제든 환영합니다. 아래 채널로 직접 연락해 주세요:`,
+        wa_title: "WhatsApp (빠른 응답)",
+        li_title: "LinkedIn 프로필",
+        web_title: "비주얼 포트폴리오"
+      },
+
+      ja: {
+        // Navbar
+        nav_about: "概要",
+        nav_resume: "経歴",
+        nav_portfolio: "ポートフォリオ",
+        nav_contact: "連絡先",
+
+        // Sidebar
+        btn_show_contacts: "連絡先を表示",
+        lbl_email: "メール",
+        lbl_phone: "WhatsApp / 電話",
+        lbl_birthday: "生年月日",
+        val_birthday: "2000年3月10日",
+        lbl_location: "居住地",
+        val_location: "インドネシア 中部ジャワ州 ブロラ",
+
+        // About Section
+        about_title: "概要",
+        about_p1: `私は<em>組み込みプログラミング</em>（C++、ESP32、Arduino、Raspberry Pi）および<em>リアルタイム</em>なセンサーデータ収集・アクチュエータ制御のためのバックエンド／監視ダッシュボード開発（Python、JavaScript、PHP、Java）において3年の経験を持つ<strong>IoTエンジニア＆開発者</strong>です。`,
+        about_p2: `現在は製造現場での産業用IoTソリューションの設計・保守に従事しており、倉庫・生産設備のセンサーデータ収集、バーコードスキャナー・デジタル計量器の統合、MQTT／REST API通信、Linux（Debian）ベースのPLC／HMI／SCADA統合を行っています。`,
+        stat_1_num: "3年以上",
+        stat_1_lbl: "産業用IoT・ソフトウェア開発経験",
+        stat_2_num: "6+ システム",
+        stat_2_lbl: "稼働中のIoT・自動化・ダッシュボード",
+        stat_3_num: "GPA 3.81",
+        stat_3_lbl: "情報工学学士 優等卒業（3.5年）",
+        service_title: "専門分野・技術サービス",
+        srv_1_t: "組み込み・IoTファームウェア",
+        srv_1_d: "ESP32、Arduino、Raspberry Pi向けのC++／Pythonファームウェア開発によるマルチセンサー収集と高精度制御。",
+        srv_2_t: "リアルタイムWebダッシュボード",
+        srv_2_d: "MQTTおよびREST API経由で接続するWeb、Python、JavaScript、PHPベースのリモート監視ダッシュボード構築。",
+        srv_3_t: "産業用オートメーション",
+        srv_3_d: "生産データ記録、設備効率分析、ERP/WMS検証のためのPLC、SCADA、HMI、現場機器の統合。",
+        srv_4_t: "エッジサーバー・保守",
+        srv_4_d: "Linux（Debian）、Node-RED、MQTTブローカーによるローカルサーバー管理と現場IoT機器の定期保守。",
+        comp_title: "コアコンピテンシー",
+        comp_1_t: "組み込み・ハードウェアIoT",
+        comp_1_d: "ESP32、Arduino、Raspberry Piを用いたエンドポイント機器の設計・開発（温湿度、赤外線、超音波、ロードセルセンサー、リレー、DCモーター、サーボ、LED制御）。",
+        comp_2_t: "MQTT & REST APIパイプライン",
+        comp_2_d: "遠隔およびローカル監視向けに、MQTTとREST APIを用いて現場機器からサーバー／DBへの安定したデータ転送パイプラインを構築。",
+        comp_3_t: "PLC、SCADA & HMI",
+        comp_3_d: "製造環境の産業自動化と設備データ収集を支えるマイコン、PLC、SCADA、HMIの応用研修・認定を修了。",
+        modal_date: "2023年 — 現在",
+        modal_default_text: "産業環境での各種センサー計測およびアクチュエータ制御に向けたESP32、Arduino、Raspberry Piエンドポイント機器の設計・プログラミング経験。",
+
+        // Resume Section
+        resume_title: "経歴",
+        exp_title: "職務経歴",
+        exp_1_date: "2023年3月20日 — 現在 • 中部ジャワ州 グロボガン",
+        exp_1_desc: `- ESP32、Arduino、Raspberry Pi向けのC++およびPythonファームウェア開発（温湿度・赤外線・超音波等のセンサー計測とリレー・DCモーター・サーボ・LED制御）。<br>- MQTTおよびREST APIプロトコルを用いたサーバーへのデータ転送。<br>- 全IoT機器（ESP、Arduino、Raspberry Pi）の定期保守。`,
+        exp_2_title: "Web管理者 | 中部ジャワ州青少年・スポーツ・観光庁",
+        exp_2_date: "2022年2月7日 — 2022年3月11日 • 中部ジャワ州 スマラン",
+        exp_2_desc: `- 出席管理：pkkpjateng.comにて研修参加者の日次デジタル出席フォームを設計・運用。<br>- Web管理：スケジュール、お知らせ、資料等の更新および定期保守。`,
+        exp_3_title: "現場管理 | PT. Bima Global Security",
+        exp_3_date: "2021年2月 — 2022年12月 • 中部ジャワ州 ブロラ",
+        exp_3_desc: `- 研修生データの管理（登録、出席、支払い、修了証）。<br>- 研修期間中の各種ドキュメント管理と円滑な提供。`,
+        edu_title: "学歴",
+        edu_1_title: "Universitas Dian Nuswantoro — 情報工学学士",
+        edu_1_desc: "3.5年間でGPA 3.81（Cum Laude優等）にて卒業。2021–2022および2022–2023年にUdinus Silat Club広報部役員として活動。",
+        edu_2_desc: "学年3位で卒業。",
+        edu_3_desc: "中学校課程修了。",
+        cert_title: "研修・資格",
+        cert_1_desc: "産業自動化システムにおけるマイクロコントローラ応用研修。",
+        cert_2_desc: "産業ベース自動化システムへのPLC、SCADA、HMI、センサーの適用。",
+        cert_3_desc: "データ型・関係性の分析およびデータに基づく結論の導出。",
+        skills_title: "技術スキル",
+
+        // Portfolio Section
+        portfolio_title: "ポートフォリオ",
+        filter_select: "カテゴリを選択",
+        proj_1_t: "資材倉庫・工場向けDHT IoTシステム",
+        proj_1_d: "資材倉庫および生産ラインの温度・湿度を一元的に監視。",
+        proj_2_t: "個人向けDHT IoT & 自宅監視Web",
+        proj_2_d: "室内の温度・湿度グラフとデバイス状態をリアルタイム記録するWebダッシュボード。",
+        proj_3a_t: "イチゴ農園DHT IoT & Web監視（コペン）",
+        proj_3a_d: "クラウドベースのイチゴ農園温室微気候モニタリング画面。",
+        proj_3b_t: "イチゴ農園IoT機器の現地導入（コペン）",
+        proj_3b_d: "農園の温湿度データ送信用の耐候性マイコンノード設置。",
+        proj_4_t: "バーコードスキャン連携スマート計量システム",
+        proj_4_d: "計量工程向けのロードセル、バーコードスキャナー、自動DB検証の統合。",
+        proj_5_t: "自動水やりミニプロジェクト",
+        proj_5_d: "土壌水分センサーとポンプ／リレー制御による自動灌漑システム。",
+        proj_6_t: "ドライコンベア データ・効率監視",
+        proj_6_d: "生産数算出と効率分析のためのコンベア設備稼働データ収集。",
+
+        // Contact Section
+        contact_title: "連絡先",
+        contact_form_title: "直接お問い合わせ",
+        avail_banner: `<strong>産業用IoT、Web監視システム、自動化</strong>プロジェクトのご相談を受け付けております。以下のチャネルからお気軽にご連絡ください：`,
+        wa_title: "WhatsApp（迅速対応）",
+        li_title: "LinkedIn",
+        web_title: "ビジュアルポートフォリオ"
+      },
+
+      zh: {
+        // Navbar
+        nav_about: "关于",
+        nav_resume: "履历",
+        nav_portfolio: "作品集",
+        nav_contact: "联系",
+
+        // Sidebar
+        btn_show_contacts: "显示联系方式",
+        lbl_email: "电子邮箱",
+        lbl_phone: "WhatsApp / 电话",
+        lbl_birthday: "出生日期",
+        val_birthday: "2000年3月10日",
+        lbl_location: "所在地",
+        val_location: "印度尼西亚 中爪哇省 布洛拉",
+
+        // About Section
+        about_title: "关于",
+        about_p1: `我是一名拥有 3 年经验的 <strong>IoT 工程师与开发者</strong>，专注于<em>嵌入式编程</em>（C++、ESP32、Arduino、Raspberry Pi）以及用于<em>实时</em>传感器数据采集与执行器控制的后端和监控仪表盘开发（Python、JavaScript、PHP、Java）。`,
+        about_p2: `目前专注于制造环境中的工业物联网解决方案设计与维护，涵盖仓库及生产设备传感器数据采集、条码扫描器与电子秤集成、MQTT 与 REST API 通信，以及基于 Linux（Debian）的 PLC/HMI/SCADA 系统集成。`,
+        stat_1_num: "3+ 年",
+        stat_1_lbl: "工业物联网与软件开发经验",
+        stat_2_num: "6+ 系统",
+        stat_2_lbl: "在运行的 IoT、自动化与仪表盘项目",
+        stat_3_num: "GPA 3.81",
+        stat_3_lbl: "信息工程学士 优秀毕业（3.5年）",
+        service_title: "技术方向与服务",
+        srv_1_t: "嵌入式与 IoT 固件",
+        srv_1_d: "基于 ESP32、Arduino 与 Raspberry Pi 的 C++/Python 固件开发，实现多传感器采集与精准执行器控制。",
+        srv_2_t: "实时 Web 监控仪表盘",
+        srv_2_d: "通过 MQTT 或 REST API 连接的 Web、Python、JavaScript 与 PHP 远程监控仪表盘。",
+        srv_3_t: "工业自动化",
+        srv_3_d: "集成 PLC、SCADA、HMI 与现场设备，用于生产数据记录、设备效率分析及 ERP/WMS 校验。",
+        srv_4_t: "边缘服务器与运维",
+        srv_4_d: "管理基于 Linux（Debian）、Node-RED 与 MQTT 代理的本地服务器，以及现场 IoT 设备日常维护。",
+        comp_title: "核心能力",
+        comp_1_t: "嵌入式与硬件 IoT",
+        comp_1_d: "擅长设计与编程基于 ESP32、Arduino 和 Raspberry Pi 的终端设备（温湿度、红外、超声波、称重传感器及继电器、直流电机、舵机、LED 控制）。",
+        comp_2_t: "MQTT & REST API 数据链路",
+        comp_2_d: "使用 MQTT 与 REST API 协议构建从现场设备到服务器及数据库的稳定数据转发链路，支持远程与本地监控。",
+        comp_3_t: "PLC、SCADA & HMI",
+        comp_3_d: "经过系统培训与认证，能够应用微控制器、PLC、SCADA 与 HMI 支持制造环境中的工业自动化与设备数据采集。",
+        modal_date: "2023 — 至今",
+        modal_default_text: "具备在工业环境下基于 ESP32、Arduino 与 Raspberry Pi 设计开发多传感器采集及执行器控制终端设备的经验。",
+
+        // Resume Section
+        resume_title: "履历",
+        exp_title: "工作经历",
+        exp_1_date: "2023年3月20日 — 至今 • 中爪哇省 格罗博甘",
+        exp_1_desc: `- 为 ESP32、Arduino 和 Raspberry Pi 开发 C++ 及 Python 固件，实现多种传感器（温湿度、红外、超声波等）读取与执行器（继电器、直流电机、舵机、LED）控制。<br>- 通过 MQTT 与 REST API 协议将数据转发至服务器。<br>- 负责所有 IoT 设备（ESP、Arduino、Raspberry Pi）的日常维护。`,
+        exp_2_title: "网站管理员 | 中爪哇省青年、体育与旅游局",
+        exp_2_date: "2022年2月7日 — 2022年3月11日 • 中爪哇省 三宝垄",
+        exp_2_desc: `- 学员考勤：在 pkkpjateng.com 网站上设计并运维数字化考勤表单，记录每日培训出勤情况。<br>- 网站管理：更新网站内容（日程、公告、资料）并进行日常维护。`,
+        exp_3_title: "现场管理员 | PT. Bima Global Security",
+        exp_3_date: "2021年2月 — 2022年12月 • 中爪哇省 布洛拉",
+        exp_3_desc: `- 管理培训学员数据（报名、考勤、缴费及证书）。<br>- 管理活动文档，确保培训期间各项资料及时可用。`,
+        edu_title: "教育背景",
+        edu_1_title: "Universitas Dian Nuswantoro — 信息工程学士",
+        edu_1_desc: "3.5 年完成学业，GPA 3.81（Cum Laude 荣誉毕业）。2021–2022 及 2022–2023 年度担任 Udinus Silat Club 公关部干事。",
+        edu_2_desc: "以年级第 3 名毕业。",
+        edu_3_desc: "初中教育。",
+        cert_title: "培训与认证",
+        cert_1_desc: "微控制器在工业自动化系统中的应用培训。",
+        cert_2_desc: "将 PLC、SCADA、HMI 与传感器应用于工业自动化系统。",
+        cert_3_desc: "数据类型与关系分析及数据驱动结论制定。",
+        skills_title: "技术技能",
+
+        // Portfolio Section
+        portfolio_title: "作品集",
+        filter_select: "选择分类",
+        proj_1_t: "物料仓库与工厂 DHT IoT 系统",
+        proj_1_d: "对物料仓库与生产线的温湿度进行集中式监控。",
+        proj_2_t: "个人 DHT IoT 与家庭监控网站",
+        proj_2_d: "实时记录室内温湿度曲线与设备状态的 Web 仪表盘。",
+        proj_3a_t: "草莓农场 DHT IoT 与监控网站（科彭）",
+        proj_3a_d: "基于云端的草莓农场温室微气候监控界面。",
+        proj_3b_t: "草莓农场 IoT 设备现场部署（科彭）",
+        proj_3b_d: "安装耐候型微控制器节点，用于采集与回传田间温湿度数据。",
+        proj_4_t: "条码扫描智能称重系统",
+        proj_4_d: "集成称重传感器、条码扫描器与数据库自动校验的称重方案。",
+        proj_5_t: "自动浇水迷你项目",
+        proj_5_d: "基于土壤湿度传感器与水泵/继电器控制的自动灌溉系统。",
+        proj_6_t: "烘干输送带数据与效率监控",
+        proj_6_d: "采集输送带设备运行数据，用于产量统计与效率分析。",
+
+        // Contact Section
+        contact_title: "联系",
+        contact_form_title: "直接联系我",
+        avail_banner: `欢迎洽谈 <strong>工业物联网、Web 监控系统及自动化</strong> 项目。请选择以下渠道直接联系：`,
+        wa_title: "WhatsApp（快速响应）",
+        li_title: "LinkedIn 职业主页",
+        web_title: "可视化作品集"
       }
     };
 
-    // Mapping tombol navbar ke atribut data-page agar navigasi tetap normal di kedua bahasa
+    // Mapping tombol navbar ke atribut data-page agar navigasi tetap normal di semua bahasa
     const navPageMap = {
       nav_about: "tentang",
       nav_resume: "riwayat",
